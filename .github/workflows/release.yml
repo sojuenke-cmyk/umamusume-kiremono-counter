@@ -32,7 +32,8 @@ jobs:
         shell: pwsh
         run: |
           $zip = "UmaKiremonoCounter-${{ github.ref_name }}-win-x64.zip"
-          Compress-Archive -Path src/UmaKiremonoCounter/bin/publish/win-x64/UmaKiremonoCounter.exe, README.md -DestinationPath $zip
+          $publish = "src/UmaKiremonoCounter/bin/publish/win-x64"
+          Compress-Archive -Path $publish/UmaKiremonoCounter.exe, $publish/licenses, README.md, LICENSE, THIRD-PARTY-NOTICES.md -DestinationPath $zip
           "ZIP=$zip" >> $env:GITHUB_ENV
 
       - name: Create release
